@@ -1,0 +1,43 @@
+{
+  "version": "4.5",
+  "skip": {
+    "internal": 0,
+    "packed": 0,
+    "library": 0,
+    "unreadable": 0
+  },
+  "linked": false,
+  "total": 6,
+  "counted": 6,
+  "unique": 6,
+  "risk": 3,
+  "groups": [
+    {
+      "base": "Color.png",
+      "paths": [
+        "//Old shelf/Apricot/Export/Color.png",
+        "//Old shelf/Cobalt/Export/Color.png"
+      ],
+      "uses": 2,
+      "exact": true
+    },
+    {
+      "base": "Relief.png",
+      "paths": [
+        "//Old shelf/Apricot/Export/Relief.png",
+        "//Old shelf/Cobalt/Export/Relief.png"
+      ],
+      "uses": 2,
+      "exact": true
+    },
+    {
+      "base": "Roughness.png",
+      "paths": [
+        "//Old shelf/Apricot/Export/Roughness.png",
+        "//Old shelf/Cobalt/Export/Roughness.png"
+      ],
+      "uses": 2,
+      "exact": true
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; worker-src blob:; child-src blob:; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Check a Blender file for duplicate texture names | Free .blend inspector</title>
+<meta name="description" content="List external image paths in a .blend file. Spot duplicate texture filenames before you run Find Missing Files. Local, read-only and available offline.">
+<link rel="canonical" href="https://texturesets.beacon.host/check.html">
+<link rel="icon" href="data:image/svg+xml;base64,@@ICON@@">
+<meta property="og:title" content="Do two different textures have the same name?">
+<meta property="og:description" content="See the image paths in a .blend file before you relink. Try a sample report or check a project on your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://texturesets.beacon.host/check.html">
+<meta property="og:image" content="https://texturesets.beacon.host/after.jpg">
+<style>@@CSS@@</style>
+</head>
+<body id="top">
+<header>
+ <a class="brand" href="#top">@@MARK@@<span>Texture Check</span></a>
+ <a class="download" href="https://texturesets.beacon.host/Texture-Check.zip" download="Texture-Check.zip"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M3 13v5h14v-5"/></svg>Offline ZIP</a>
+</header>
+<main>
+ <section class="hero">
+  <div>
+   <div class="over">Free Blender tool</div>
+   <h1>Check for duplicate texture names.</h1>
+   <p class="lead">Before you run <b>Find Missing Files</b>, see which images share a filename across different folders.</p>
+  </div>
+  <div class="drawing" aria-hidden="true">
+   <div class="card one"><div>Apricot / Export</div><span><i></i>Color.png</span></div>
+   <div class="card two"><div>Cobalt / Export</div><span><i></i>Color.png</span></div>
+  </div>
+ </section>
+ <div id="drop" role="region" aria-label="Select one Blender file">
+  <div class="file">
+   <svg viewBox="0 0 60 68" width="56" aria-hidden="true"><path d="M8 3H38L54 19V58Q54 64 48 64H8Q3 64 3 58V9Q3 3 8 3Z" fill="#fcfaf4" stroke="currentColor" stroke-width="2.5"/><path d="M38 3V19H54" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 27H30M15 34H41" stroke="currentColor" stroke-width="2"/><rect x="11" y="41" width="48" height="19" rx="3" fill="currentColor"/><text x="35" y="54" text-anchor="middle" fill="#fff" font-family="monospace" font-size="12" font-weight="bold">.blend</text></svg>
+   <div><h2 id="prompt">Drop a .blend file here</h2><p>Read on this device. No uploads or file changes.</p></div>
+  </div>
+  <div class="buttons">
+   <input id="pick" type="file" accept=".blend" hidden>
+   <button id="open" class="button" type="button">Choose a file</button>
+   <button id="example" class="plain" type="button">Try the sample</button>
+  </div>
+ </div>
+ <p class="info">Blender 4.5–5.3 · 192 MiB unpacked limit. Compressed files must also fit in 96 MiB. <a href="#support">Check limits</a></p>
+ <noscript>This tool needs JavaScript to read the file locally.</noscript>
+ <div id="state" role="status" aria-live="polite"></div>
+ <section id="report" hidden tabindex="-1" aria-labelledby="heading">
+  <div class="tools">
+   <div class="over" id="tagline"></div>
+   <button id="clear" class="plain" type="button">Clear report</button>
+  </div>
+  <h2 id="heading"></h2>
+  <p id="stat"></p>
+  <p id="skipped"></p>
+  <div class="callout">
+   <h3 id="now"></h3>
+   <p id="advice"></p>
+   <div class="actions">
+    <button class="plain" id="learn" type="button" aria-controls="manual" aria-expanded="false">Fix paths by hand</button>
+    <a id="extension" href="https://texturesets.beacon.host/#try" hidden>See the Two Mugs example →</a>
+   </div>
+   <div id="manual" hidden>
+    <ol>
+     <li>Open a backup of the scene in Blender. In the Shader Editor, check the material’s Image Texture node to identify the image.</li>
+     <li>Switch an area to the Image Editor. Choose that image from the selector and use <b>Image → Replace</b>. Choose the correct file for that material.</li>
+     <li>Check each map in the set. Replacing an image affects all its users. Check the result in Material Preview before saving a new copy.</li>
+    </ol>
+    <a href="https://texturesets.beacon.host/Two-Mugs.zip" download>Practise on Two Mugs (free, 3.75 MB ZIP)</a>
+   </div>
+  </div>
+  <section id="browser" aria-label="Texture path list">
+   <div class="bar">
+    <input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" id="filter" placeholder="Find an image name" aria-label="Filter by image name">
+    <div class="checks">
+     <label><input type="checkbox" id="only">Flagged only</label>
+     <label><input type="checkbox" id="full">Full paths</label>
+    </div>
+   </div>
+   <div class="tools"><span id="counts" aria-live="polite"></span><button type="button" class="plain" id="export">Save list (.txt)</button></div>
+   <div id="paths"></div>
+   <button class="plain" id="more" type="button" hidden>Show more names</button>
+   <p class="info" id="exportNote">The list uses your current filter. Keep full paths off to shorten folder names before sharing.</p>
+  </section>
+ </section>
+ <section class="why">
+  <h2>Why check first?</h2>
+  <div>
+   <p>Two materials can both use <code>Color.png</code>. A search by filename can make the pink disappear while leaving one object with the wrong texture.</p>
+   <p>This tool lists references saved in the project. It can’t check your disk for missing files or tell which image belongs on an object.</p>
+  </div>
+ </section>
+ <section class="help" id="support">
+  <details><summary>Which Blender files can I check?</summary><p>Use a 64-bit, little-endian .blend saved by Blender 4.5 or 5.0–5.3. Tested on macOS with 4.5.17, 5.2.5 and 5.3.1. Standard Zstandard frames with declared sizes up to 16 MiB are supported. The file may contain up to 9,000 local image records. If a compressed file fails, save an uncompressed copy in Blender and try it here.</p></details>
+  <details><summary>What does a flag mean?</summary><p>One filename appears in more than one saved path. We compare names without regard to case and normalize Unicode for comparison. Case changes, relative and absolute paths, and alternate spellings can point to the same file. Two references to the exact same path count once. Check flagged rows before relinking.</p><p>Only saved local still-image references are included. Packed images, library contents, image sequences, video, generated images, tiled sources and unreadable paths are skipped. Unused image records may be included. If an earlier relink already changed paths, check a backup from before the search.</p></details>
+  <details><summary>Can I check a private project?</summary><p>This page processes the selected file on this device, without contacting a server. It reads stored metadata and never runs Python from a .blend. The report stays in the tab until you clear it, load a new file or leave. An exported list may contain folder names and personal information. Review it before sharing.</p><p>To work offline, open index.html from the project folder in a modern browser. All the code is inside the page. Links to the lesson and extension require a connection.</p></details>
+  <details><summary>About the project</summary><p>Built by KDHorizon Tools with AI assistance. Independent of the Blender Foundation. The code is available under the MIT license.</p><p>Compressed files use fzstd 0.1.1.</p><pre>@@LICENSE@@</pre></details>
+ </section>
+</main>
+<footer><span>KDHorizon Tools</span><a href="https://texturesets.beacon.host/">Two Mugs lesson ↗</a></footer>
+<script>@@APP@@</script>
+</body></html>
