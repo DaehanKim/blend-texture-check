@@ -26,7 +26,7 @@
   <div>
    <div class="over">Free Blender tool</div>
    <h1>Check for duplicate texture names.</h1>
-   <p class="lead">Before you run <b>Find Missing Files</b>, see which images share a filename across different folders.</p>
+   <p class="lead">Before you run <b>Find Missing Files</b>, check for duplicate names and see which file Blender might choose.</p>
   </div>
   <div class="drawing" aria-hidden="true">
    <div class="card one"><div>Apricot / Export</div><span><i></i>Color.png</span></div>
@@ -71,6 +71,39 @@
     <a href="https://texturesets.beacon.host/Two-Mugs.zip" download>Practise on Two Mugs (free, 3.75 MB ZIP)</a>
    </div>
   </div>
+  <section id="compare" aria-labelledby="compareTitle" hidden>
+   <div class="compareTop">
+    <div>
+     <h3 id="compareTitle">Compare a texture folder</h3>
+     <p id="folderPrompt">Optional. Choose the folder you’d search in Blender. Only file names, subfolders and sizes are compared, on this device.</p>
+    </div>
+    <div class="folderButtons">
+     <input type="file" id="tree" webkitdirectory multiple hidden>
+     <button type="button" class="button" id="browseTree" aria-describedby="folderPrompt">Choose folder</button>
+     <button type="button" class="button" id="showTree" hidden>See sample matches</button>
+     <button type="button" class="plain" id="resetTree" hidden>Remove folder</button>
+    </div>
+   </div>
+   <p role="status" id="folderStatus" aria-live="polite"></p>
+   <div id="folderFacts" hidden>
+    <div class="tallies">
+     <div><strong id="manyCount"></strong><span>Multiple files</span></div>
+     <div><strong id="singleCount"></strong><span>One file</span></div>
+     <div><strong id="noneCount"></strong><span>No match</span></div>
+    </div>
+    <p id="explainPick">When an image goes missing, Blender’s search can pick the largest file in bytes. Check that choice against the material before saving. <a href="#selection">How this works</a></p>
+    <p class="info" id="exceptions" hidden></p>
+    <label id="folderChoice">Folder results
+     <select id="resultKind">
+      <option value="all">Show all</option>
+      <option value="many">Multiple files</option>
+      <option value="one">One file</option>
+      <option value="none">No match</option>
+      <option value="review">Needs review</option>
+     </select>
+    </label>
+   </div>
+  </section>
   <section id="browser" aria-label="Texture path list">
    <div class="bar">
     <input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" id="filter" placeholder="Find an image name" aria-label="Filter by image name">
@@ -89,12 +122,16 @@
   <h2>Why check first?</h2>
   <div>
    <p>Two materials can both use <code>Color.png</code>. A search by filename can make the pink disappear while leaving one object with the wrong texture.</p>
-   <p>This tool lists references saved in the project. It can’t check your disk for missing files or tell which image belongs on an object.</p>
+   <p>Check a saved scene on its own or compare it with a folder of moved textures. You decide which file belongs on each object. This page can’t verify that the original paths still work.</p>
   </div>
  </section>
  <section class="help" id="support">
   <details><summary>Which Blender files can I check?</summary><p>Use a 64-bit, little-endian .blend saved by Blender 4.5 or 5.0–5.3. Tested on macOS with 4.5.17, 5.2.5 and 5.3.1. Standard Zstandard frames with declared sizes up to 16 MiB are supported. The file may contain up to 9,000 local image records. If a compressed file fails, save an uncompressed copy in Blender and try it here.</p></details>
-  <details><summary>What does a flag mean?</summary><p>One filename appears in more than one saved path. We compare names without regard to case and normalize Unicode for comparison. Case changes, relative and absolute paths, and alternate spellings can point to the same file. Two references to the exact same path count once. Check flagged rows before relinking.</p><p>Only saved local still-image references are included. Packed images, library contents, image sequences, video, generated images, tiled sources and unreadable paths are skipped. Unused image records may be included. If an earlier relink already changed paths, check a backup from before the search.</p></details>
+  <details id="selection"><summary>How are folder matches ranked?</summary>
+  <p>For a missing image, Blender’s built-in search can choose the largest matching file by byte size. A noisy 64 × 64 texture can take up more space than a solid 512 × 512 texture. We observed this in Blender 4.5.17, 5.2.5 and 5.3.1 on macOS.</p>
+  <p>This preview compares the names and positive file sizes the browser supplies. It can’t check the current paths, file contents, Blender’s search depth or permissions. Empty files are excluded. If spellings vary or several files tie for largest, review the candidates yourself. Blender normally skips paths that already work. Keep <b>Find All</b> off to preserve them.</p>
+  <p>Choose just the texture folder, up to 45,000 files. Some browsers call folder selection an upload. Texture Check processes the list locally and does not send files. This page also works offline.</p></details>
+  <details><summary>What does a flag mean?</summary><p>A flagged name has multiple saved paths, competing files in the chosen folder or different spellings. We compare names without regard to case and normalize Unicode for comparison. Case changes, relative and absolute paths, and alternate spellings can point to the same file. Two references to the exact same path count once. Check flagged rows before relinking.</p><p>Only saved local still-image references are included. Packed images, library contents, image sequences, video, generated images, tiled sources and unreadable paths are skipped. Unused image records may be included. If an earlier relink already changed paths, check a backup from before the search.</p></details>
   <details><summary>Can I check a private project?</summary><p>This page processes the selected file on this device, without contacting a server. It reads stored metadata and never runs Python from a .blend. The report stays in the tab until you clear it, load a new file or leave. An exported list may contain folder names and personal information. Review it before sharing.</p><p>To work offline, open index.html from the project folder in a modern browser. All the code is inside the page. Links to the lesson and extension require a connection.</p></details>
   <details><summary>About the project</summary><p>Built by KDHorizon Tools with AI assistance. Independent of the Blender Foundation. The code is available under the MIT license.</p><p>Compressed files use fzstd 0.1.1.</p><pre>@@LICENSE@@</pre></details>
  </section>

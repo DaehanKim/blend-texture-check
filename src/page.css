@@ -126,6 +126,61 @@ pre{white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}
 }
 
 
+#compare{padding:20px 24px;border:1px solid #b9c9cd;background:white;border-radius:12px;margin:20px 0}
+#compare h3{margin:0 0 5px}
+.compareTop,.folderButtons,.candidate{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.folderButtons{flex-wrap:wrap;justify-content:flex-end;max-width:230px;gap:4px 14px;flex-shrink:0}
+.folderButtons .button{padding:11px 17px}
+#folderPrompt,#explainPick,#folderStatus{font-size:15px;color:var(--soft);max-width:74ch}
+#folderStatus:not(:empty){margin-top:16px}
+#folderStatus.warn{color:var(--rust)}
+#folderFacts #explainPick{max-width:87ch}
+.tallies{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0;gap:8px}
+.tallies div{background:#edf4f7;border-radius:7px;line-height:1.28;padding:13px 15px}
+.tallies div:first-child{color:#8e341c;background:#fff0dd}
+.tallies strong{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.tallies span{font-size:15px}
+#folderChoice{display:flex;width:fit-content;max-width:100%;margin-top:13px;flex-wrap:wrap;font-size:15px}
+select{font:inherit;color:var(--ink);border:1px solid #8398a4;background:white;border-radius:6px;min-height:44px;padding:8px 11px;max-width:100%;cursor:pointer}
+select:focus-visible{outline:3px solid #087f85;outline-offset:3px}
+#selection{scroll-margin:20px}
+.found{padding:12px 0 0;margin-top:12px;border-top:1px dashed #d1c9b9;min-width:0}
+.found b{font-size:14px}
+.candidate{padding:4px 0;gap:2px 12px;flex-wrap:wrap}
+.candidate span{font-size:14px;line-height:1.36;white-space:normal;color:var(--soft);font-variant-numeric:tabular-nums}
+.leadFile span{font-weight:680;color:#175475}
+.found code{min-width:0}
+.found .plain{margin-top:3px}
+#browser .bar{margin-top:22px}
+#folderFacts a{display:inline-flex;align-items:center;min-height:44px}
+#report .plain{min-height:44px}
+@media(max-width:760px){
+ #compare{padding:16px}
+ .compareTop{align-items:flex-start;flex-direction:column}
+ .folderButtons{max-width:100%;justify-content:flex-start}
+ .tallies div{padding:10px}
+ .tallies span{font-size:14px}
+}
+@media(max-width:480px){
+ .tallies{gap:5px}
+ .tallies div{padding:10px 7px}
+ .tallies strong{font-size:22px}
+ .tallies span{display:block;font-size:13px}
+ #compare{padding:14px}
+ .candidate{align-items:flex-start;flex-direction:column;padding:6px 0}
+ .candidate code{max-width:100%}
+}
+
+
+#paths b{font-size:14px;display:block;margin-bottom:4px}
+#repairOffer{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;border:1px solid #b9c9cd;background:white;padding:22px;margin-top:22px;border-radius:12px}
+#repairOffer h3{margin:0 0 6px}
+#repairOffer p{max-width:62ch;color:var(--soft)}
+#repairOffer a{flex-shrink:0;text-decoration:none}
+@media(max-width:760px){#repairOffer{align-items:flex-start;flex-direction:column;padding:15px}}
+@media(max-width:385px){#repairOffer .button{font-size:14px;padding:12px}}
+
+
 /* Large, keyboard-accessible hit areas even at narrow widths. */
 a,button,summary,label,.brand,.download{min-height:44px}
 a{display:inline-flex;align-items:center}
